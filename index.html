@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bình Đẳng Các Dân Tộc Trong Lĩnh Vực Kinh Tế</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a5fb4;
+            --secondary-color: #2d7bc9;
+            --accent-color: #ff6b35;
+            --light-color: #f5f9fc;
+            --dark-color: #333;
+            --text-color: #444;
+            --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            --radius: 10px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,192C672,181,768,139,864,138.7C960,139,1056,181,1152,197.3C1248,213,1344,203,1392,197.3L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            opacity: 0.95;
+        }
+        
+        .divider {
+            width: 100px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 0 auto 2rem;
+            border-radius: 2px;
+        }
+        
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        h2 i {
+            color: var(--accent-color);
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .content-text p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Image Styles */
+        .image-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 300px;
+            position: relative;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+        
+        .image-container:hover .image-overlay {
+            transform: translateY(0);
+        }
+        
+        /* Stats Section */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #f0f7ff 0%, #e1eeff 100%);
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            border-top: 4px solid var(--accent-color);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-card h3 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Initiatives */
+        .initiatives {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.8rem;
+        }
+        
+        .initiative-card {
+            background-color: #f9f9f9;
+            padding: 1.8rem;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .initiative-card:hover {
+            background-color: #f0f7ff;
+            transform: translateX(5px);
+        }
+        
+        .initiative-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            font-size: 1.3rem;
+        }
+        
+        /* Source Box */
+        .source-box {
+            background-color: #f0f7ff;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.2rem;
+            margin-top: 1.8rem;
+            border-radius: 0 var(--radius) var(--radius) 0;
+            font-style: italic;
+        }
+        
+        .source-box strong {
+            color: var(--primary-color);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
+        }
+        
+        .copyright {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .image-container {
+                height: 250px;
+                order: -1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section {
+                padding: 1.8rem;
+            }
+            
+            .stats-container,
+            .initiatives {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Loading State for Images */
+        .image-loading {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-hands-helping"></i> Bình Đẳng Các Dân Tộc Trong Lĩnh Vực Kinh Tế</h1>
+                <div class="divider"></div>
+                <p class="subtitle">Khám phá chính sách, thành tựu và thực tiễn phát triển kinh tế vùng dân tộc thiểu số tại Việt Nam</p>
+            </div>
+        </div>
+    </header>
+    
+    <main class="container">
+        <!-- Section 1: Legal Framework -->
+        <section class="section">
+            <h2><i class="fas fa-gavel"></i> 1. Quy Định Của Pháp Luật</h2>
+            <div class="content-grid">
+                <div class="content-text">
+                    <p>Hiến pháp nước Cộng hòa Xã hội Chủ nghĩa Việt Nam năm 2013 khẳng định: <strong>"Các dân tộc bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển"</strong>. Điều này tạo nền tảng pháp lý vững chắc cho việc thực hiện bình đẳng giữa các dân tộc trong mọi lĩnh vực, đặc biệt là kinh tế.</p>
+                    <p>Nhà nước có chính sách phát triển kinh tế vùng dân tộc thiểu số, ưu tiên đầu tư phát triển toàn diện, tạo điều kiện để đồng bào các dân tộc phát huy nội lực, cùng phát triển với đất nước.</p>
+                    <p>Ngoài Hiến pháp, nhiều văn bản pháp luật khác như Luật Đất đai, Luật Đầu tư, Luật Hỗ trợ doanh nghiệp nhỏ và vừa đều có quy định đặc thù nhằm tạo điều kiện phát triển kinh tế vùng dân tộc thiểu số.</p>
+                    
+                    <div class="source-box">
+                        <strong><i class="fas fa-book"></i> Nguồn:</strong> Hiến pháp nước CHXHCN Việt Nam năm 2013 (Điều 5); Luật Tổ chức Chính phủ; Chiến lược công tác dân tộc đến năm 2030.
+                    </div>
+                </div>
+                <div class="image-container">
+                    <div class="image-loading" style="height: 100%;"></div>
+                    <div class="image-overlay">
+                        <p>Các dân tộc anh em cùng nhau phát triển kinh tế</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: National Target Program -->
+        <section class="section">
+            <h2><i class="fas fa-bullseye"></i> 2. Chương Trình Mục Tiêu Quốc Gia</h2>
+            <div class="content-grid">
+                <div class="image-container">
+                    <div class="image-loading" style="height: 100%;"></div>
+                    <div class="image-overlay">
+                        <p>Đường giao thông nông thôn mới tại vùng dân tộc thiểu số</p>
+                    </div>
+                </div>
+                <div class="content-text">
+                    <p><strong>Chương trình mục tiêu quốc gia phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số và miền núi</strong> được Quốc hội thông qua tại Nghị quyết số 88/2019/QH14 với tổng vốn đầu tư lên tới 137.659 tỷ đồng cho giai đoạn 2021-2030.</p>
+                    <p>Chương trình tập trung vào 10 dự án thành phần quan trọng, bao gồm:</p>
+                    <ul style="margin-left: 1.5rem; margin-bottom: 1.2rem;">
+                        <li>Phát triển hệ thống giao thông kết nối vùng</li>
+                        <li>Cung cấp điện lưới, năng lượng tái tạo</li>
+                        <li>Nước sạch và vệ sinh môi trường</li>
+                        <li>Phát triển giáo dục, y tế, văn hóa</li>
+                        <li>Hỗ trợ đất ở, nhà ở, đất sản xuất</li>
+                        <li>Phát triển sản xuất và du lịch cộng đồng</li>
+                    </ul>
+                    
+                    <div class="source-box">
+                        <strong><i class="fas fa-file-alt"></i> Nguồn:</strong> Nghị quyết số 88/2019/QH14 của Quốc hội; Quyết định số 1719/QĐ-TTg của Thủ tướng Chính phủ.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>10</h3>
+                    <p>Dự án thành phần trong Chương trình mục tiêu</p>
+                </div>
+                <div class="stat-card">
+                    <h3>45/63</h3>
+                    <p>Tỉnh có vùng dân tộc thiểu số được thụ hưởng</p>
+                </div>
+                <div class="stat-card">
+                    <h3>14.2 triệu</h3>
+                    <p>Người dân tộc thiểu số được hưởng lợi</p>
+                </div>
+                <div class="stat-card">
+                    <h3>137.659 tỷ</h3>
+                    <p>Tổng vốn đầu tư giai đoạn 2021-2030</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: Achievements and Images -->
+        <section class="section">
+            <h2><i class="fas fa-chart-line"></i> 3. Thành Tựu Và Hình Ảnh Thực Tế</h2>
+            <p>Nhờ các chính sách phát triển kinh tế vùng dân tộc thiểu số, nhiều mô hình sản xuất và du lịch cộng đồng đã phát triển mạnh mẽ, góp phần nâng cao thu nhập và cải thiện đời sống đồng bào.</p>
+            
+            <div class="content-grid">
+                <div class="content-text">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1.4rem;">
+                        <i class="fas fa-road"></i> Đầu tư cơ sở hạ tầng
+                    </h3>
+                    <p>Hệ thống giao thông, điện lưới quốc gia, nước sạch đã được đầu tư phát triển mạnh mẽ tại vùng dân tộc thiểu số. Tỷ lệ hộ dân tộc thiểu số được sử dụng điện lưới quốc gia đạt trên 98%, tỷ lệ được sử dụng nước hợp vệ sinh đạt trên 93%.</p>
+                    
+                    <h3 style="color: var(--primary-color); margin: 1.5rem 0 1rem 0; font-size: 1.4rem;">
+                        <i class="fas fa-seedling"></i> Phát triển mô hình kinh tế đặc thù
+                    </h3>
+                    <p>Các mô hình sản xuất nông nghiệp ứng dụng công nghệ cao, du lịch cộng đồng, làng nghề truyền thống được khôi phục và phát triển, tạo việc làm và thu nhập ổn định cho đồng bào dân tộc thiểu số.</p>
+                </div>
+                <div class="image-container">
+                    <div class="image-loading" style="height: 100%;"></div>
+                    <div class="image-overlay">
+                        <p>Du lịch cộng đồng phát triển tại vùng dân tộc thiểu số</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="initiatives">
+                <div class="initiative-card">
+                    <h4><i class="fas fa-hotel"></i> Du lịch cộng đồng</h4>
+                    <p>Các mô hình du lịch cộng đồng tại Sa Pa (Lào Cai), Mộc Châu (Sơn La), Kon Tum, Đắk Lắk... thu hút hàng triệu du khách mỗi năm, tạo thu nhập ổn định cho đồng bào dân tộc thiểu số.</p>
+                </div>
+                <div class="initiative-card">
+                    <h4><i class="fas fa-apple-alt"></i> Sản xuất nông nghiệp đặc sản</h4>
+                    <p>Các sản phẩm OCOP như chè Shan tuyết, cam Cao Phong, quế Trà My, hồng không hạt Bảo Lâm... đã trở thành thương hiệu, nâng cao giá trị nông sản vùng dân tộc thiểu số.</p>
+                </div>
+                <div class="initiative-card">
+                    <h4><i class="fas fa-tshirt"></i> Làng nghề truyền thống</h4>
+                    <p>Khôi phục và phát triển làng nghề dệt thổ cẩm, đan lát, rượu cần... góp phần bảo tồn văn hóa và tạo thu nhập cho đồng bào dân tộc thiểu số.</p>
+                </div>
+            </div>
+            
+            <div class="source-box">
+                <strong><i class="fas fa-camera"></i> Nguồn ảnh và thông tin:</strong> Cổng thông tin điện tử Ủy ban Dân tộc, Báo Chính phủ, Báo Dân tộc và Phát triển, Tổng cục Thống kê.
+            </div>
+        </section>
+        
+        <!-- Section 4: Future Directions -->
+        <section class="section">
+            <h2><i class="fas fa-compass"></i> 4. Định Hướng Phát Triển Trong Tương Lai</h2>
+            <p>Để tiếp tục thực hiện bình đẳng các dân tộc trong lĩnh vực kinh tế, Nhà nước đang tập trung vào các định hướng sau:</p>
+            
+            <div class="initiatives">
+                <div class="initiative-card">
+                    <h4><i class="fas fa-laptop-code"></i> Phát triển kinh tế số</h4>
+                    <p>Đưa công nghệ số vào sản xuất và tiêu thụ sản phẩm vùng dân tộc thiểu số, hỗ trợ chuyển đổi số trong nông nghiệp và du lịch.</p>
+                </div>
+                <div class="initiative-card">
+                    <h4><i class="fas fa-graduation-cap"></i> Đào tạo nguồn nhân lực</h4>
+                    <p>Tăng cường đào tạo nghề, nâng cao trình độ quản lý và kỹ năng khởi nghiệp cho thanh niên dân tộc thiểu số.</p>
+                </div>
+                <div class="initiative-card">
+                    <h4><i class="fas fa-exchange-alt"></i> Kết nối thị trường</h4>
+                    <p>Xây dựng chuỗi giá trị, kết nối sản phẩm vùng dân tộc thiểu số với thị trường trong nước và quốc tế thông qua thương mại điện tử.</p>
+                </div>
+            </div>
+            
+            <div class="source-box">
+                <strong><i class="fas fa-map"></i> Nguồn:</strong> Chiến lược công tác dân tộc đến năm 2030; Đề án phát triển kinh tế - xã hội vùng dân tộc thiểu số và miền núi giai đoạn 2021-2030.
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> Thông Tin</h4>
+                    <p>Trang thông tin về Bình đẳng các dân tộc trong lĩnh vực kinh tế tại Việt Nam.</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-link"></i> Liên Kết Hữu Ích</h4>
+                    <p>Ủy ban Dân tộc<br>Báo Chính phủ<br>Bộ Kế hoạch và Đầu tư</p>
+                </div>
+                <div class="footer-section">
+                    <h4><i class="fas fa-book"></i> Nguồn Tham Khảo</h4>
+                    <p>Hiến pháp Việt Nam<br>Các Nghị quyết của Quốc hội<br>Báo cáo của Chính phủ</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2023 - Tất cả các dân tộc bình đẳng, đoàn kết, cùng phát triển</p>
+                <p>Thiết kế cho mục đích giáo dục và tham khảo</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tải hình ảnh từ các nguồn đáng tin cậy
+        document.addEventListener('DOMContentLoaded', function() {
+            const imageContainers = document.querySelectorAll('.image-container');
+            
+            // Danh sách hình ảnh thay thế từ các nguồn đáng tin cậy
+            const imageUrls = [
+                "https://images.unsplash.com/photo-1548013146-72479768bada?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1527525443983-6e60c75fff46?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                "https://images.unsplash.com/photo-1591872203535-6cc24d5caac9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            ];
+            
+            // Tải hình ảnh cho mỗi container
+            imageContainers.forEach((container, index) => {
+                const img = new Image();
+                const imageUrl = imageUrls[index % imageUrls.length];
+                
+                img.onload = function() {
+                    // Thay thế placeholder bằng hình ảnh thực
+                    const loadingDiv = container.querySelector('.image-loading');
+                    if (loadingDiv) {
+                        loadingDiv.style.display = 'none';
+                    }
+                    
+                    // Tạo thẻ img mới
+                    const realImg = document.createElement('img');
+                    realImg.src = imageUrl;
+                    realImg.alt = 'Hình ảnh minh họa phát triển kinh tế vùng dân tộc thiểu số';
+                    
+                    // Thêm vào container
+                    container.insertBefore(realImg, container.firstChild);
+                };
+                
+                img.onerror = function() {
+                    // Nếu không tải được hình ảnh, hiển thị màu nền
+                    const loadingDiv = container.querySelector('.image-loading');
+                    if (loadingDiv) {
+                        loadingDiv.style.background = 'linear-gradient(135deg, #1a5fb4 0%, #2d7bc9 100%)';
+                        loadingDiv.innerHTML = '<div style="display: flex; justify-content: center; align-items: center; height: 100%; color: white; font-weight: bold;">Hình ảnh minh họa</div>';
+                        loadingDiv.style.animation = 'none';
+                    }
+                };
+                
+                // Bắt đầu tải hình ảnh
+                img.src = imageUrl;
+            });
+            
+            // Hiệu ứng cuộn mượt mà
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Hiệu ứng khi cuộn trang
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('.section');
+                const windowHeight = window.innerHeight;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    const sectionVisible = 150;
+                    
+                    if(sectionTop < windowHeight - sectionVisible) {
+                        section.style.opacity = '1';
+                        section.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+            
+            // Khởi tạo hiệu ứng ban đầu
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.style.opacity = '0';
+                section.style.transform = 'translateY(20px)';
+                section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            // Kích hoạt hiệu ứng cho phần đầu tiên
+            setTimeout(() => {
+                if(sections[0]) {
+                    sections[0].style.opacity = '1';
+                    sections[0].style.transform = 'translateY(0)';
+                }
+            }, 300);
+        });
+    </script>
+</body>
+</html>
